@@ -58,14 +58,14 @@ window.EPX_CONFIG = {
     },
     tier4: {
       id: "tier4",
-      name: "Complete 3D Epoxy Floors Course + Commercial License",
+      name: "Complete 3D Epoxy Floors Course",
       price: 510,
       isBestSeller: true,
       features: [
         "24 HD Videos: Complete 3D Epoxy Floors Course",
         "19 HD Videos: Commercial Project Ideas & Foundations",
         "3D Floors HD Design Bank (16 Categories Clean ZIP)",
-        "Full Commercial Re-sale & Contractor Client License"
+        "Multi-Language Subtitles (EN / FR / ES)"
       ]
     }
   },

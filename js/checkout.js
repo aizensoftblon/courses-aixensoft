@@ -138,14 +138,7 @@ window.EPX_CHECKOUT = {
     }
 
     if (tierTrackNote) {
-      if (this.currentTierId === "tier2") {
-        tierTrackNote.classList.remove("hidden");
-        tierTrackNote.innerText = this.tier2Track === "jewelry" 
-          ? "(Selected: 17 Jewelry & Tables Videos)" 
-          : "(Selected: 24 3D Floors Videos)";
-      } else {
-        tierTrackNote.classList.add("hidden");
-      }
+      tierTrackNote.classList.add("hidden");
     }
 
     // Update wallet address in tab B
@@ -283,22 +276,6 @@ window.EPX_CHECKOUT = {
       console.error("PayGate.to error:", err);
       alert("Unable to initialize PayGate.to card checkout. Please check your connection or use Polygon USDC/USDT.");
     }
-  },
-
-  /**
-   * Validate Card Reference & Issue License
-   */
-  handleCardConfirm() {
-    const cardRefInput = document.getElementById("cardRefInput");
-    const ref = cardRefInput ? cardRefInput.value.trim() : "";
-    if (!ref || ref.length < 5) {
-      alert("Please enter a valid Card Checkout Confirmation reference code.");
-      return;
-    }
-
-    const email = prompt("Enter the buyer email used for card checkout:") || "buyer@epoxycraftacademy.com";
-    const licenseToken = this.mintLicenseToken(this.currentTierId, email, this.tier2Track);
-    this.showSuccessModal(licenseToken, email);
   },
 
   /**

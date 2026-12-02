@@ -7,9 +7,14 @@ window.EPX_CHECKOUT = {
   currentTierId: "tier3",
   tier2Track: "jewelry", // or "floors"
   
+  wakeUpBridge() {
+    fetch("https://aixensoft-pay.onrender.com/", { mode: "no-cors" }).catch(() => {});
+  },
+
   init() {
     this.bindEvents();
     this.renderCheckoutDetails();
+    this.wakeUpBridge();
   },
 
   bindEvents() {
@@ -85,6 +90,7 @@ window.EPX_CHECKOUT = {
 
   openModal(tierId) {
     this.currentTierId = tierId || "tier3";
+    this.wakeUpBridge();
     const modal = document.getElementById("checkoutModal");
     if (modal) {
       modal.classList.remove("hidden");
@@ -249,36 +255,70 @@ window.EPX_CHECKOUT = {
   },
 
   /**
-   * Card Checkout Redirection via PayGate.to (TDC / Debit)
+   * Card Checkout Redirection via aixensoft-pay Render Bridge (TDC / Debit)
    */
   async handleCardCheckout() {
     const tier = window.EPX_CONFIG.TIERS[this.currentTierId];
     const buyerEmail = document.getElementById("cardEmailInput")?.value?.trim() || "buyer@epoxycraftacademy.com";
     const callbackUrl = `${window.location.origin}/vault.html?tier=${this.currentTierId}&paid=1`;
-    const walletUrl = `${window.EPX_CONFIG.PAYGATE_API_URL}?address=${encodeURIComponent(window.EPX_CONFIG.RECEIVER_WALLET_POLYGON)}&callback=${encodeURIComponent(callbackUrl)}`;
+    const bridgeBase = "https://aixensoft-pay.onrender.com/public/ssl/paygate-link";
+
+    const q = new URLSearchParams({
+      address: window.EPX_CONFIG.RECEIVER_WALLET_POLYGON,
+      amount: String(tier.price),
+      email: buyerEmail,
+      callback: callbackUrl
+    });
+    const bridgeUrl = `${bridgeBase}?${q.toString()}`;
+
+    const btn = document.querySelector('[data-i18n="checkout.tabA_btn"]');
+    const originalText = btn ? btn.innerText : "";
+    const lang = window.EPX_I18N?.currentLang || "en";
+    const loadingText = lang === "es"
+      ? "Conectando con pasarela segura..."
+      : lang === "fr"
+        ? "Connexion à la passerelle sécurisée..."
+        : "Connecting to secure gateway...";
+
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = loadingText;
+    }
+
+    const fetchWithTimeout = async (url, timeoutMs = 65000) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          method: "GET",
+          credentials: "omit",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error(`bridge_http_${res.status}`);
+        const data = await res.json();
+        if (!data || !data.checkout_url) throw new Error("bridge_missing_checkout_url");
+        return data.checkout_url;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
 
     try {
-      const res = await fetch(walletUrl, { method: "GET", credentials: "omit", mode: "cors" });
-      if (!res.ok) throw new Error(`paygate_http_${res.status}`);
-      const text = await res.text();
-
-      let addressIn = "";
+      let checkoutUrl;
       try {
-        const parsed = JSON.parse(text);
-        addressIn = String(parsed.address_in || parsed.address || "").trim();
-      } catch {
-        addressIn = text.trim();
+        checkoutUrl = await fetchWithTimeout(bridgeUrl, 65000);
+      } catch (firstErr) {
+        console.warn("Render bridge first attempt failed, retrying once...", firstErr);
+        checkoutUrl = await fetchWithTimeout(bridgeUrl, 65000);
       }
-
-      const lower = addressIn.toLowerCase();
-      if (!addressIn || lower.includes("<!doctype") || lower.includes("<html") || lower.includes("<")) {
-        throw new Error("paygate_invalid_address_in");
-      }
-
-      const checkoutUrl = `${window.EPX_CONFIG.PAYGATE_CHECKOUT_URL}?address=${encodeURIComponent(addressIn)}&amount=${encodeURIComponent(tier.price)}&provider=hosted&currency=USD&email=${encodeURIComponent(buyerEmail)}`;
       window.location.assign(checkoutUrl);
     } catch (err) {
-      console.error("PayGate.to error:", err);
+      console.error("PayGate.to bridge error:", err);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = originalText;
+      }
       alert("Unable to initialize PayGate.to card checkout. Please check your connection or use Polygon USDC/USDT.");
     }
   },

@@ -1,0 +1,6 @@
+faster-whisper
+deep-translator
+pymupdf
+fpdf2
+rapidocr-onnxruntime
+pillow

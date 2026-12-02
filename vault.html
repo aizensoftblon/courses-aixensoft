@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Vault | EpoxyCraft Pro Academy</title>
+  <meta name="description" content="Encrypted Educational Members Vault for EpoxyCraft Pro Academy. High-security access to manuals, video masterclasses, and bidding templates.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#090B0E',
+              card: '#11151C',
+              border: '#222834',
+              hover: '#191F2B'
+            },
+            gold: {
+              light: '#F59E0B',
+              DEFAULT: '#D4AF37',
+              dark: '#B4881E'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #090B0E;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+    }
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+    /* Anti-Cloning Print Blocker */
+    @media print {
+      body, html {
+        display: none !important;
+      }
+    }
+    /* User selection prevention inside canvas viewer */
+    .unselectable {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian min-h-screen text-slate-200 antialiased selection:bg-amber-500/20 selection:text-amber-200 unselectable">
+
+  <!-- ========================================== -->
+  <!-- NAVBAR                                     -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#090B0E]/90 border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Left -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-[#D4AF37] p-0.5">
+          <div class="w-full h-full bg-[#090B0E] rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-extrabold text-white flex items-center gap-2">
+            <span>EpoxyCraft</span>
+            <span class="text-xs uppercase font-mono-code px-2 py-0.5 rounded bg-amber-400/10 text-amber-400 border border-amber-400/20">MEMBERS VAULT</span>
+          </span>
+          <span class="text-[10px] text-slate-400 font-mono-code uppercase">ANTI-CLONING ENVIRONMENT</span>
+        </div>
+      </a>
+
+      <!-- Right Actions: Trilingual Switch + Home Link -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Language Switcher Pill -->
+        <div class="flex items-center rounded-lg border border-[#222834] bg-[#11151C] p-1 text-xs font-mono-code">
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="en">EN</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="es">ES</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="fr">FR</button>
+        </div>
+
+        <a href="index.html" class="px-3 py-1.5 rounded-lg border border-[#222834] bg-[#11151C] text-xs font-semibold text-slate-300 hover:text-white hover:border-slate-500 transition-colors">
+          Home Portal
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- VIEW 1: AUTHENTICATION / UNLOCK SCREEN     -->
+  <!-- ========================================== -->
+  <section id="vaultAuthView" class="py-20 px-4">
+    <div class="max-w-md mx-auto bg-[#11151C] border-2 border-[#222834] rounded-3xl p-8 shadow-2xl relative">
+      
+      <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 mx-auto flex items-center justify-center mb-6">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+
+      <div class="text-center mb-6">
+        <span class="text-xs font-mono-code text-amber-400 uppercase tracking-widest" data-i18n="vault.loginTag">Authentication</span>
+        <h1 class="text-2xl font-bold text-white mt-1" data-i18n="vault.loginTitle">Unlock Your Curriculum</h1>
+        <p class="text-xs text-slate-400 mt-2" data-i18n="vault.loginDesc">
+          Enter your registered email and your unique license token (Format: EPX-T[1-4]-...).
+        </p>
+      </div>
+
+      <form id="vaultLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Email Address</label>
+          <input 
+            type="email" 
+            id="vaultEmailInput" 
+            required
+            data-i18n-placeholder="vault.emailPlaceholder"
+            placeholder="Your registered email..."
+            class="w-full bg-[#090B0E] border border-[#222834] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+          >
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Vault License Key</label>
+          <input 
+            type="text" 
+            id="vaultKeyInput" 
+            required
+            data-i18n-placeholder="vault.keyPlaceholder"
+            placeholder="EPX-T3-XXXX-XXXX-XXXX"
+            class="w-full bg-[#090B0E] border border-[#222834] rounded-xl px-4 py-3 text-sm text-white font-mono-code focus:outline-none focus:border-amber-400 transition-colors"
+          >
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-90 shadow-md transition-opacity"
+          data-i18n="vault.unlockBtn"
+        >
+          Authenticate & Enter Vault
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-[#222834] text-center">
+        <a href="index.html#pricing" class="text-xs text-slate-400 hover:text-amber-400">Don't have a license key yet? View enrollment tiers &rarr;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- VIEW 2: LOGGED-IN MEMBERS VAULT DASHBOARD  -->
+  <!-- ========================================== -->
+  <main id="vaultMainView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- User License Bar Header -->
+    <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-4 sm:p-6 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="sessionTierBadge" class="text-xs font-mono-code font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950">
+              Tier 3 • ALL
+            </span>
+            <span class="text-xs text-slate-400">|</span>
+            <span class="text-xs text-slate-300 font-medium" id="sessionUserEmail">buyer@domain.com</span>
+          </div>
+          <div class="text-[11px] font-mono-code text-slate-500 mt-1">
+            Token: <span id="sessionTokenDisplay" class="text-slate-400 select-all">EPX-T3-ALL-XXXX-XXXX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html#pricing" class="px-3.5 py-2 rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs font-bold hover:bg-amber-400/20" data-i18n="vault.upgradeBtn">
+          Upgrade License
+        </a>
+        <button type="button" id="vaultLogoutBtn" class="px-3.5 py-2 rounded-xl border border-[#222834] bg-[#090B0E] hover:border-slate-500 text-xs font-semibold text-slate-400 hover:text-white" data-i18n="vault.logoutBtn">
+          Log Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex items-center gap-2 border-b border-[#222834] mb-8 overflow-x-auto pb-1">
+      <button 
+        type="button" 
+        data-tab="videos"
+        class="vault-tab-btn px-4 py-3 border-b-2 border-amber-400 text-amber-400 bg-amber-400/10 rounded-t-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span data-i18n="vault.tabVideos">Masterclass Videos</span>
+      </button>
+
+      <button 
+        type="button" 
+        data-tab="bank"
+        class="vault-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white rounded-t-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <span data-i18n="vault.tabBank">4K Asset Bank</span>
+        <span class="tier-lock-tag hidden text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 font-mono-code">Tier 3+</span>
+      </button>
+
+      <button 
+        type="button" 
+        data-tab="tools"
+        class="vault-tab-btn px-4 py-3 border-b-2 border-transparent text-slate-400 hover:text-white rounded-t-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="16" height="20" rx="2"/>
+          <line x1="8" y1="6" x2="16" y2="6"/>
+          <line x1="16" y1="14" x2="16" y2="18"/>
+        </svg>
+        <span data-i18n="vault.tabTools">Imperial Estimator</span>
+        <span class="tier-lock-tag hidden text-[9px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-400 font-mono-code">Tier 3+</span>
+      </button>
+    </div>
+
+    <!-- ================= PANEL 1: VIDEO MASTERCLASSES ================= -->
+    <div id="tabPanel-videos" class="vault-tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Video Playlist -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-white mb-3" data-i18n="vault.selectVideo">Select Masterclass Video:</h3>
+          <div id="videosListContainer" class="space-y-2 max-h-[600px] overflow-y-auto pr-1">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Video Player Window -->
+        <div class="lg:col-span-2 bg-[#11151C] border border-[#222834] rounded-2xl p-4 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 border-b border-[#222834] mb-4">
+              <h4 id="activeVideoTitle" class="text-base font-bold text-white">Jewelry & Art Castings Module #01</h4>
+              <span class="text-xs font-mono-code bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded border border-amber-400/20">4K Ultra-HD</span>
+            </div>
+
+            <div class="relative aspect-video bg-black rounded-xl overflow-hidden border border-[#222834]">
+              <video 
+                id="vaultVideoPlayer" 
+                controls 
+                controlsList="nodownload" 
+                oncontextmenu="return false;"
+                class="w-full h-full object-contain"
+                poster=""
+              >
+                <source src="" type="video/mp4">
+                Your browser does not support HTML5 video streaming.
+              </video>
+            </div>
+          </div>
+
+          <div class="mt-4 p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between text-xs text-slate-400 font-mono-code">
+            <span data-i18n="vault.videoViewerNotice">Stream protected masterclasses. Download restrictions applied.</span>
+            <span class="text-amber-400">DigitalOcean CDN Stream</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= PANEL 3: 4K ASSET BANK ================= -->
+    <div id="tabPanel-bank" class="vault-tab-panel hidden">
+      <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-8 max-w-3xl mx-auto text-center">
+        
+        <div class="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 mx-auto flex items-center justify-center mb-6">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-white">Commercial 4K Ultra-HD Showcase Library</h3>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+          Over 4.8 GB of raw uncompressed 4K imagery and clips of completed luxury metallic countertops, 3D commercial floors, and live edge river tables to close high-ticket clients.
+        </p>
+
+        <div class="mt-8 p-4 rounded-xl bg-[#090B0E] border border-[#222834] inline-block text-left text-xs text-slate-300 font-mono-code mb-6">
+          <div>• Resolution: 3840 x 2160 (Ultra-HD ProRes & RAW JPG)</div>
+          <div>• Total Files: 420+ curated showcase assets</div>
+          <div>• Commercial Whitelabel License Included</div>
+        </div>
+
+        <div>
+          <a 
+            id="downloadImageBankLink" 
+            href="https://epoxycraft-assets.nyc3.digitaloceanspaces.com/banks/epoxycraft-4k-portfolio-bank.zip" 
+            download="epoxycraft-4k-portfolio-bank.zip" 
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-90 shadow-lg"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="vault.downloadBankBtn">Download 4K Ultra-HD Showcase Library (4.8 GB Zip)</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= PANEL 4: IMPERIAL ESTIMATOR ================= -->
+    <div id="tabPanel-tools" class="vault-tab-panel hidden">
+      <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-8 max-w-3xl mx-auto text-center">
+        
+        <div class="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 mx-auto flex items-center justify-center mb-6">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="16" y1="14" x2="16" y2="18"/>
+            <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-white">Imperial Contractor Bidding Engine</h3>
+        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
+          Comprehensive spreadsheet calculator designed for USA and Canadian jobsite requirements. Formulated with square foot yield (sq ft), resin fluid ounces (oz), and bulk gallon (gal) pricing.
+        </p>
+
+        <div class="mt-8 p-4 rounded-xl bg-[#090B0E] border border-[#222834] inline-block text-left text-xs text-slate-300 font-mono-code mb-6">
+          <div>• Base & Metallic Flood Coat Mil Thickness Yields</div>
+          <div>• Substrate Porosity Loss Factor (5% - 15%)</div>
+          <div>• Labor, Overhead & Net Profit Margin Lockers</div>
+        </div>
+
+        <div>
+          <a 
+            id="downloadEstimatorLink" 
+            href="https://epoxycraft-assets.nyc3.digitaloceanspaces.com/templates/contractor-commercial-estimator-imperial.xlsx" 
+            download="contractor-commercial-estimator-imperial.xlsx" 
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-90 shadow-lg"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span data-i18n="vault.downloadToolsBtn">Download Imperial Estimator Spreadsheets (.xlsx)</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/vault.js"></script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpoxyCraft Pro Academy | Master High-Ticket Epoxy Resin Systems</title>
+  <meta name="description" content="Professional trilingual epoxy resin masterclass academy for North American contractors and artisans. Learn countertops, luxury river tables, metallic pigments and 3D floors.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#090B0E',
+              card: '#11151C',
+              border: '#222834',
+              hover: '#191F2B'
+            },
+            gold: {
+              light: '#F59E0B',
+              DEFAULT: '#D4AF37',
+              dark: '#B4881E',
+              glow: 'rgba(212, 175, 55, 0.15)'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #090B0E;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 50%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #D4AF37 0%, #F59E0B 100%);
+    }
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+    .gold-glow-lg {
+      box-shadow: 0 0 45px rgba(212, 175, 55, 0.25);
+    }
+    /* Dynamic Mesh Gradient Overlay without external assets */
+    .hero-mesh {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, rgba(17, 21, 28, 0.8) 50%, #090B0E 90%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian min-h-screen text-slate-200 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ========================================== -->
+  <!-- 1. SYMMETRIC NAVBAR WITH TRILINGUAL SWITCH -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#090B0E]/90 border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo Left -->
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-[#D4AF37] p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#090B0E] rounded-[10px] flex items-center justify-center">
+            <!-- Sleek SVG Logo -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-extrabold tracking-tight text-white flex items-center gap-1.5">
+            <span data-i18n="nav.brand">EpoxyCraft</span>
+            <span class="text-xs uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20" data-i18n="nav.badge">Pro Academy</span>
+          </span>
+          <span class="text-[10px] text-slate-400 uppercase tracking-widest font-mono-code">USA & CANADA • POLYMER MASTERY</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#curriculum" class="hover:text-amber-400 transition-colors" data-i18n="nav.features">Curriculum</a>
+        <a href="#breakdown" class="hover:text-amber-400 transition-colors" data-i18n="nav.proof">Breakdown</a>
+        <a href="#pricing" class="hover:text-amber-400 transition-colors" data-i18n="nav.tiers">Pricing</a>
+      </nav>
+
+      <!-- Right Actions: Trilingual Selector + Vault Button -->
+      <div class="flex items-center gap-4">
+        
+        <!-- Language Switcher Pill -->
+        <div class="flex items-center rounded-lg border border-[#222834] bg-[#11151C] p-1 text-xs font-mono-code" aria-label="Language Selector">
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="en">EN</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="es">ES</button>
+          <span class="text-slate-600">|</span>
+          <button type="button" class="epx-lang-btn px-2.5 py-1 rounded transition-colors" data-lang="fr">FR</button>
+        </div>
+
+        <!-- Vault Access CTA -->
+        <a href="vault.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/30 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 hover:border-amber-400 transition-all">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="nav.vaultBtn">Members Vault</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 2. HERO SECTION + STATS                    -->
+  <!-- ========================================== -->
+  <section class="relative pt-16 pb-20 overflow-hidden hero-mesh border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <!-- Trust Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 text-amber-300 text-xs font-semibold mb-6 uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span data-i18n="hero.pill">Professional Master Certification 2026</span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight sm:leading-tight">
+        <span data-i18n="hero.titleStart">Master High-Ticket</span>
+        <span class="block gold-gradient-text" data-i18n="hero.titleHighlight">Epoxy Resin Systems</span>
+        <span class="text-2xl sm:text-3xl lg:text-4xl text-slate-300 font-normal block mt-2" data-i18n="hero.titleEnd">From Countertops to 3D Floors</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
+        The definitive hands-on training for contractors, artisans, and high-margin entrepreneurs across North America. Engineered with precise imperial formulations (sq ft, oz, gal) and commercial bidding frameworks.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-slate-950 gold-gradient-bg hover:opacity-95 gold-glow transition-all text-sm uppercase tracking-wider" data-i18n="hero.ctaPricing">
+          Explore Professional Tiers
+        </a>
+      </div>
+
+      <!-- Symmetric 3-Stat Counter Grid -->
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto text-center">
+        
+        <div class="bg-[#11151C] border border-[#222834] p-6 rounded-2xl">
+          <div class="text-3xl font-extrabold text-amber-400 font-mono-code" data-i18n="hero.stat1_val">$120 / sq ft</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 mt-1" data-i18n="hero.stat1_lbl">Avg. Commercial Revenue</div>
+        </div>
+
+        <div class="bg-[#11151C] border border-[#222834] p-6 rounded-2xl">
+          <div class="text-3xl font-extrabold text-amber-400 font-mono-code" data-i18n="hero.stat2_val">41 Masterclasses</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 mt-1" data-i18n="hero.stat2_lbl">Ultra-HD Video Modules</div>
+        </div>
+
+        <div class="bg-[#11151C] border border-[#222834] p-6 rounded-2xl">
+          <div class="text-3xl font-extrabold text-amber-400 font-mono-code" data-i18n="hero.stat3_val">100% Client-Side</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 mt-1" data-i18n="hero.stat3_lbl">Instant Vault Access</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- ========================================== -->
+  <!-- 4. BREAKDOWN: 3 EQUAL COLUMNS               -->
+  <!-- ========================================== -->
+  <section id="breakdown" class="py-20 bg-[#090B0E] border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-mono-code text-amber-400" data-i18n="features.tag">Architectural Precision</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-i18n="features.title">The 3 Pillars of Epoxy Dominance</h2>
+        <p class="text-slate-400 text-base mt-3" data-i18n="features.subtitle">Turn raw resin chemistry into six-figure architectural installations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Pillar 1 -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-8 flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-6">
+              <!-- SVG Flask Icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 2v7.31L4.16 20.44A2 2 0 0 0 6 22h12a2 2 0 0 0 1.84-2.81L14 9.31V2"/>
+                <path d="M8.5 2h7"/>
+                <path d="M14 9.3h-4"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3" data-i18n="features.col1_title">1. Advanced Chemical Mastery</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="features.col1_desc">
+              Eliminate yellowing, soft spots, and exothermic flash cures. Master precise 2:1 and 1:1 mix ratios by weight and volume, ambient humidity margins, and thermal acceleration.
+            </p>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2.5 pt-4 border-t border-[#222834]">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col1_point1">Temperature curves & exothermic control</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col1_point2">Moisture mitigation on green concrete</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col1_point3">Deep pour river table thermal dissipation</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-8 flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-6">
+              <!-- SVG Palette Icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3" data-i18n="features.col2_title">2. Artistic & Commercial Finishes</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="features.col2_desc">
+              From flawless Italian marble veining to hyper-realistic metallic 3D floor dimensions and zero-bubble crystal jewelry encapsulation.
+            </p>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2.5 pt-4 border-t border-[#222834]">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col2_point1">Metallic pigment dispersion & feathering</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col2_point2">Solvent-free UV-resistant topcoats</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col2_point3">Precision diamond-edge buffing & polish</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-8 flex flex-col justify-between hover:border-amber-400/40 transition-colors">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-6">
+              <!-- SVG Calculator / Ruler Icon -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="2" width="16" height="20" rx="2"/>
+                <line x1="8" y1="6" x2="16" y2="6"/>
+                <line x1="16" y1="14" x2="16" y2="18"/>
+                <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3" data-i18n="features.col3_title">3. Commercial Estimating & Bidding</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6" data-i18n="features.col3_desc">
+              Step-by-step imperial cost calculations (gallons per square foot, pigment ounces per batch) and commercial bidding contracts that safeguard your profit margin.
+            </p>
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2.5 pt-4 border-t border-[#222834]">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col3_point1">Spreadsheet estimating for 100 to 5,000+ sq ft</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col3_point2">Material waste factoring & contingency formulas</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="features.col3_point3">Commercial warranty & client sign-off templates</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 5. PRICING: EXACT 4-COLUMN EQUAL-HEIGHT    -->
+  <!-- ========================================== -->
+  <section id="pricing" class="py-24 bg-[#090B0E] border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-mono-code text-amber-400" data-i18n="pricing.tag">Transparent Investment</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2" data-i18n="pricing.title">Select Your Professional Track</h2>
+        <p class="text-slate-400 text-base mt-3" data-i18n="pricing.subtitle">Lifetime access, no monthly subscriptions. Instant crypto verification or card checkout with instant vault unlock.</p>
+      </div>
+
+      <!-- Exact 4-Column Grid with Equal Height -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        
+        <!-- ================= Tier 1 ($85) ================= -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-7 flex flex-col justify-between hover:border-slate-500 transition-all">
+          <div>
+            <div class="text-xs font-mono-code uppercase tracking-wider text-slate-400">Foundation</div>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="pricing.t1_name">Master Manuals & 24 Blueprints</h3>
+            <p class="text-xs text-slate-400 mt-2 min-h-[48px]" data-i18n="pricing.t1_desc">Foundational chemical manuals, essential tooling guides, and 24 high-yield project blueprints.</p>
+            
+            <div class="mt-6 mb-6">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white font-mono-code">$85</span>
+                <span class="text-xs font-mono-code text-slate-400" data-i18n="pricing.usdSuffix">USD</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1" data-i18n="pricing.lifetime">One-Time Payment / Lifetime Access</div>
+            </div>
+
+            <ul class="text-xs text-slate-300 space-y-3 pt-6 border-t border-[#222834]">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t1_f1">Complete HD Video Collection: Commercial Project Ideas (EN / FR / ES Subtitles)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t1_f2">24 High-Profit Commercial Project Ideas</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t1_f3">Mix & Ratio Conversion Charts (Imperial & Metric)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t1_f4">Quick-reference workshop lookup sheets</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <button 
+              type="button" 
+              onclick="window.EPX_CHECKOUT.openModal('tier1')"
+              class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#191F2B] text-slate-200 border border-[#222834] hover:border-amber-400 hover:text-white transition-colors"
+              data-i18n="pricing.getStarted"
+            >
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= Tier 2 ($295) with Interactive Selector ================= -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-7 flex flex-col justify-between hover:border-slate-500 transition-all">
+          <div>
+            <div class="text-xs font-mono-code uppercase tracking-wider text-slate-400">Specialist</div>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="pricing.t2_name">Specialist Certification Track</h3>
+            <p class="text-xs text-slate-400 mt-2 min-h-[48px]" data-i18n="pricing.t2_desc">Targeted specialization for artisans or floor installation contractors.</p>
+            
+            <div class="mt-6 mb-4">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white font-mono-code">$295</span>
+                <span class="text-xs font-mono-code text-slate-400" data-i18n="pricing.usdSuffix">USD</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1" data-i18n="pricing.lifetime">One-Time Payment / Lifetime Access</div>
+            </div>
+
+            <!-- Interactive Specialty Track Switcher -->
+            <div class="my-4 p-2.5 rounded-xl bg-[#090B0E] border border-[#222834]">
+              <div class="text-[10px] uppercase font-mono-code text-slate-400 mb-2 font-semibold" data-i18n="pricing.tier2SelectTitle">
+                Choose your specialty track:
+              </div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button 
+                  type="button" 
+                  id="t2ChoiceJewelry"
+                  onclick="window.EPX_CHECKOUT.setTier2Track('jewelry')"
+                  class="text-left text-xs px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-500/20 text-amber-300 transition-all flex items-center gap-1.5"
+                >
+                  <span>💎</span>
+                  <span data-i18n="pricing.tier2OptionA">17 Videos: Luxury Jewelry & River Tables</span>
+                </button>
+                <button 
+                  type="button" 
+                  id="t2ChoiceFloors"
+                  onclick="window.EPX_CHECKOUT.setTier2Track('floors')"
+                  class="text-left text-xs px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-400 transition-all flex items-center gap-1.5"
+                >
+                  <span>🏢</span>
+                  <span data-i18n="pricing.tier2OptionB">24 Videos: Commercial & 3D Floors</span>
+                </button>
+              </div>
+            </div>
+
+            <ul class="text-xs text-slate-300 space-y-3 pt-4 border-t border-[#222834]">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t2_f1">Full Tier 1 Project Ideas HD Video Base (EN / FR / ES)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t2_f2">17 Jewelry/Table Videos OR 24 3D Floor Videos</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t2_f3">Exact mixing times, curing & bubble control</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t2_f4">Professional finishes, pigments & 3D textures</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <button 
+              type="button" 
+              onclick="window.EPX_CHECKOUT.openModal('tier2')"
+              class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#191F2B] text-slate-200 border border-[#222834] hover:border-amber-400 hover:text-white transition-colors"
+              data-i18n="pricing.getStarted"
+            >
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= Tier 3 ($409 - BEST SELLER) ================= -->
+        <div class="bg-[#11151C] border-2 border-amber-400 rounded-2xl p-7 flex flex-col justify-between relative gold-glow shadow-xl">
+          <!-- Best Seller Floating Badge -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-[#D4AF37] text-slate-950 font-black text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow-md whitespace-nowrap" data-i18n="pricing.popularBadge">
+            BEST SELLER - 85% ENROLL HERE
+          </div>
+
+          <div>
+            <div class="text-xs font-mono-code uppercase tracking-wider text-amber-400 font-bold">Comprehensive</div>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="pricing.t3_name">All-Inclusive Professional Mastery</h3>
+            <p class="text-xs text-slate-400 mt-2 min-h-[48px]" data-i18n="pricing.t3_desc">The complete master curriculum covering every artistic and high-volume commercial discipline.</p>
+            
+            <div class="mt-6 mb-6">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-black text-amber-400 font-mono-code">$409</span>
+                <span class="text-xs font-mono-code text-slate-400" data-i18n="pricing.usdSuffix">USD</span>
+              </div>
+              <div class="text-[11px] text-amber-400/80 font-medium mt-1" data-i18n="pricing.lifetime">One-Time Payment / Lifetime Access</div>
+            </div>
+
+            <ul class="text-xs text-slate-200 space-y-3 pt-6 border-t border-[#222834]">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-semibold text-white" data-i18n="pricing.t3_f1">All 41 HD Video Masterclasses (Both Tracks)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t3_f2">Multi-Language Subtitles (EN / FR / ES) on All Videos</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-semibold text-amber-300" data-i18n="pricing.t3_f3">High-Resolution Image Bank for 3D Floors (16 Categories)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t3_f4">River table techniques, deep pour & mirror-gloss finish</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t3_f5">Immediate and lifetime access to all included materials</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <button 
+              type="button" 
+              onclick="window.EPX_CHECKOUT.openModal('tier3')"
+              class="w-full py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-95 shadow-lg transition-opacity"
+              data-i18n="pricing.getStarted"
+            >
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= Tier 4 ($510) ================= -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-7 flex flex-col justify-between hover:border-slate-500 transition-all">
+          <div>
+            <div class="text-xs font-mono-code uppercase tracking-wider text-slate-400">Enterprise</div>
+            <h3 class="text-lg font-bold text-white mt-1" data-i18n="pricing.t4_name">Elite Commercial Contractor Suite</h3>
+            <p class="text-xs text-slate-400 mt-2 min-h-[48px]" data-i18n="pricing.t4_desc">Full commercial re-sale authorization and enterprise quoting tools for established companies.</p>
+            
+            <div class="mt-6 mb-6">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white font-mono-code">$510</span>
+                <span class="text-xs font-mono-code text-slate-400" data-i18n="pricing.usdSuffix">USD</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1" data-i18n="pricing.lifetime">One-Time Payment / Lifetime Access</div>
+            </div>
+
+            <ul class="text-xs text-slate-300 space-y-3 pt-6 border-t border-[#222834]">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t4_f1">Complete Mega Pack (All HD Videos + EN/FR/ES Subtitles + 3D Floors HD Bank)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-semibold text-white" data-i18n="pricing.t4_f2">Commercial Workshop & Studio Usage License</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="font-semibold text-white" data-i18n="pricing.t4_f3">Master-grade finishing standards & high-end textures</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span class="text-amber-300 font-mono-code text-[11px]" data-i18n="pricing.t4_f4">Reference guides in imperial and metric units (sq ft, oz, gal)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span data-i18n="pricing.t4_f5">Commercial catalog of high-margin designs & projects</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8">
+            <button 
+              type="button" 
+              onclick="window.EPX_CHECKOUT.openModal('tier4')"
+              class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#191F2B] text-slate-200 border border-[#222834] hover:border-amber-400 hover:text-white transition-colors"
+              data-i18n="pricing.getStarted"
+            >
+              Enroll Now
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 6. CURRICULUM OVERVIEW SECTION             -->
+  <!-- ========================================== -->
+  <section id="curriculum" class="py-20 bg-[#090B0E] border-b border-[#222834]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-mono-code text-amber-400">Complete Syllabus</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Engineered For Zero Jobsite Failures</h2>
+        <p class="text-slate-400 text-sm mt-3">From laboratory chemistry to commercial estimating in square feet and gallons.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Left: 7 Manuals -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#222834]">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Project Ideas & Foundations HD Videos</span>
+            </h3>
+            <span class="text-xs font-mono-code bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded border border-amber-400/20">496 Total Pages</span>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">01. Chemical Dynamics, Exothermic Curves & Safety</span>
+              <span class="font-mono-code text-slate-400">48 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">02. Concrete Substrate Moisture Testing & Surface Prep</span>
+              <span class="font-mono-code text-slate-400">64 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">03. Micro-Bubble Elimination & Thermal Degassing</span>
+              <span class="font-mono-code text-slate-400">52 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">04. Metallic Pigments & Italian Marble Replication</span>
+              <span class="font-mono-code text-slate-400">88 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">05. Live Edge River Tables: Wood Moisture & Mold Sealing</span>
+              <span class="font-mono-code text-slate-400">76 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">06. Heavy-Duty Industrial & 3D Metallic Floor Systems</span>
+              <span class="font-mono-code text-slate-400">110 pp</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#090B0E] border border-[#222834] flex items-center justify-between">
+              <span class="font-medium">07. Commercial Estimator: Gallons, Sq Ft & Pricing Contracts</span>
+              <span class="font-mono-code text-slate-400">58 pp</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 41 Video Modules -->
+        <div class="bg-[#11151C] border border-[#222834] rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#222834]">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>41 Ultra-HD Masterclasses</span>
+            </h3>
+            <span class="text-xs font-mono-code bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded border border-amber-400/20">4K Video Stream</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Sub Track 1 -->
+            <div class="p-4 rounded-xl bg-[#090B0E] border border-[#222834]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider font-mono-code">Track 1 • 17 Modules</span>
+                <span class="text-[11px] text-slate-400">Artisan & Countertops</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Live edge slab flattening, silicone mold vacuum chambers, micro-encapsulation jewelry, alcohol ink cells, and UV high-gloss scratch-proof topcoats.
+              </p>
+            </div>
+
+            <!-- Sub Track 2 -->
+            <div class="p-4 rounded-xl bg-[#090B0E] border border-[#222834]">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-wider font-mono-code">Track 2 • 24 Modules</span>
+                <span class="text-[11px] text-slate-400">Commercial & 3D Floors</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Shot blasting and diamond grinding profiles (CSP 2-3), moisture vapor barriers (100% solids epoxy primer), metallic swirl diffusion, spiked rollers, and commercial polyaspartic coats.
+              </p>
+            </div>
+
+            <!-- Extra Resource -->
+            <div class="p-4 rounded-xl bg-gradient-to-r from-amber-400/10 to-transparent border border-amber-400/30">
+              <span class="text-xs font-bold text-white">Includes 4K Client Portfolio Media Pack:</span>
+              <p class="text-[11px] text-slate-400 mt-1">High-resolution unbranded photos and video clips for commercial sales meetings, websites, and client bids.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 7. FOOTER                                  -->
+  <!-- ========================================== -->
+  <footer class="py-12 bg-[#090B0E] border-t border-[#222834] text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <span class="text-slate-300 font-bold">EpoxyCraft Pro Academy</span>
+        <span>•</span>
+        <span>Obsidian & Liquid Gold Static Edition</span>
+        <span>•</span>
+        <span class="font-mono-code text-[11px]">Polygon USDC & SSL Powered</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="#free-guide" class="hover:text-amber-400 transition-colors">Free Guide</a>
+        <a href="#pricing" class="hover:text-amber-400 transition-colors">Pricing</a>
+        <a href="vault.html" class="hover:text-amber-400 transition-colors">Members Vault</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 8. CHECKOUT MODAL (3 EQUAL COLUMNS)        -->
+  <!-- ========================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+    
+    <div class="bg-[#11151C] border-2 border-amber-400/40 rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
+      
+      <!-- Close Button -->
+      <button 
+        type="button" 
+        onclick="window.EPX_CHECKOUT.closeModal()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-xl bg-[#090B0E] border border-[#222834]"
+        aria-label="Close Modal"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="text-center pb-6 border-b border-[#222834]">
+        <span class="text-xs uppercase tracking-widest font-mono-code text-amber-400" data-i18n="checkout.secureNote">
+          100% Client-Side Cryptographic Checkout & SSL Gateways
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="checkout.modalTitle">
+          Complete Your Enrollment
+        </h2>
+        
+        <div class="mt-3 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#090B0E] border border-amber-400/30">
+          <span class="text-xs text-slate-400" data-i18n="checkout.selectedPlan">Selected Track:</span>
+          <span id="checkoutPlanName" class="text-sm font-bold text-white font-mono-code">All-Inclusive Professional Mastery</span>
+          <span id="checkoutPlanPrice" class="text-sm font-black text-amber-400 font-mono-code">$409 USD</span>
+          <span id="checkoutTrackNote" class="hidden text-xs text-amber-300 font-mono-code"></span>
+        </div>
+      </div>
+
+      <!-- SUCCESS NOTICE (Displayed once license is minted) -->
+      <div id="checkoutSuccessNotice" class="hidden mt-6 p-6 rounded-2xl bg-amber-500/10 border-2 border-amber-400 text-center">
+        <div class="w-12 h-12 rounded-full bg-amber-400/20 text-amber-400 mx-auto flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white" data-i18n="checkout.successTitle">Payment Verified Successfully!</h3>
+        <p class="text-xs text-slate-300 mt-1" data-i18n="checkout.licenseReady">Your unique Vault License Token has been minted:</p>
+        
+        <div class="mt-3 max-w-md mx-auto p-3 rounded-xl bg-[#090B0E] border border-amber-400/50 flex items-center justify-between gap-3">
+          <span id="generatedTokenDisplay" class="font-mono-code font-bold text-amber-400 text-sm tracking-wide select-all">EPX-T3-XXXX-XXXX</span>
+          <button type="button" id="btnCopyGeneratedToken" class="px-3 py-1 text-xs rounded bg-amber-400 text-slate-950 font-bold hover:bg-amber-300">
+            Copy
+          </button>
+        </div>
+
+        <div class="mt-4">
+          <a id="btnDirectVaultAccess" href="vault.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-90 shadow-md">
+            <span data-i18n="checkout.goToVault">Access Members Vault Now</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN SYMMETRIC CHECKOUT GRID -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        
+        <!-- ================= Column A: Credit / Debit Card (SSL Bridge) ================= -->
+        <div class="bg-[#090B0E] border border-[#222834] rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs font-mono-code px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-bold">METHOD 1</span>
+              <span class="text-[11px] text-slate-400 font-mono-code">SSL Card Bridge</span>
+            </div>
+            
+            <h4 class="text-base font-bold text-white" data-i18n="checkout.tabA_title">Credit / Debit Card (SSL)</h4>
+            <div class="text-[11px] text-amber-400 font-mono-code mt-0.5" data-i18n="checkout.tabA_subtitle">Instant conversion to Polygon USDC</div>
+            
+            <p class="text-xs text-slate-400 mt-3 leading-relaxed" data-i18n="checkout.tabA_desc">
+              Pay securely with Visa, MasterCard or Amex via our verified SSL Gateway. Your payment is bridged on-chain automatically.
+            </p>
+
+            <!-- Card Logos SVG minimal -->
+            <div class="flex items-center gap-2 mt-4 text-[10px] text-slate-400 font-mono-code">
+              <span class="px-2 py-1 rounded bg-[#11151C] border border-[#222834]">VISA</span>
+              <span class="px-2 py-1 rounded bg-[#11151C] border border-[#222834]">MASTERCARD</span>
+              <span class="px-2 py-1 rounded bg-[#11151C] border border-[#222834]">AMEX</span>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <button 
+              type="button" 
+              onclick="window.EPX_CHECKOUT.handleCardCheckout()"
+              class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 bg-gradient-to-r from-blue-400 to-indigo-400 hover:opacity-90 transition-opacity"
+              data-i18n="checkout.tabA_btn"
+            >
+              Proceed to Secure Card Checkout
+            </button>
+
+            <!-- Reference validator -->
+            <div class="pt-3 border-t border-[#222834]">
+              <label class="block text-[10px] text-slate-400 mb-1" data-i18n="checkout.tabA_confirmLabel">Already paid? Enter Confirmation Reference:</label>
+              <div class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="cardRefInput" 
+                  placeholder="REF-SSL-XXXX" 
+                  class="flex-1 bg-[#11151C] border border-[#222834] rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-code focus:outline-none focus:border-indigo-400"
+                >
+                <button 
+                  type="button" 
+                  onclick="window.EPX_CHECKOUT.handleCardConfirm()"
+                  class="px-3 py-1.5 rounded-lg bg-[#191F2B] border border-[#222834] hover:border-slate-500 text-xs font-semibold text-slate-200"
+                  data-i18n="checkout.tabA_confirmBtn"
+                >
+                  Validate
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Column B: Direct Polygon Crypto (USDC / USDT) ================= -->
+        <div class="bg-[#090B0E] border-2 border-amber-400/50 rounded-2xl p-5 flex flex-col justify-between relative shadow-lg">
+          <div class="absolute -top-2.5 right-4 bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
+            INSTANT ON-CHAIN
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs font-mono-code px-2 py-0.5 rounded bg-amber-400/10 text-amber-400 border border-amber-400/20 font-bold">METHOD 2</span>
+              <span class="text-[11px] text-slate-400 font-mono-code">Polygon Network</span>
+            </div>
+
+            <h4 class="text-base font-bold text-white" data-i18n="checkout.tabB_title">Direct Crypto (USDC / USDT)</h4>
+            <div class="text-[11px] text-amber-400 font-mono-code mt-0.5" data-i18n="checkout.tabB_subtitle">Polygon Network (Ultra-Low Fees)</div>
+            
+            <p class="text-xs text-slate-400 mt-2" data-i18n="checkout.tabB_desc">
+              Send exact amount to our Polygon treasury. Our on-chain inspector verifies the receipt via Polygon RPC in real time.
+            </p>
+
+            <!-- Clean Vector SVG QR Code -->
+            <div class="mt-4 flex justify-center">
+              <div id="walletQrContainer" class="w-40 h-40"></div>
+            </div>
+
+            <!-- Wallet Address & Copy -->
+            <div class="mt-3 p-2.5 rounded-xl bg-[#11151C] border border-[#222834]">
+              <span class="block text-[10px] text-slate-500 uppercase font-mono-code" data-i18n="checkout.tabB_walletLabel">Polygon Wallet Address (USDC / USDT):</span>
+              <div class="flex items-center justify-between gap-1 mt-1">
+                <span id="displayWalletAddr" class="text-[10px] font-mono-code text-slate-300 break-all leading-tight select-all">0x80bD7c5b58344d869c01D9d9c0AD62e632DCE839</span>
+                <button type="button" id="btnCopyWallet" class="px-2 py-1 rounded bg-[#191F2B] border border-[#222834] hover:border-amber-400 text-[10px] font-bold text-amber-300" data-i18n="checkout.tabB_copy">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transaction Hash Inspector -->
+          <div class="mt-4 pt-3 border-t border-[#222834]">
+            <label class="block text-[10px] text-slate-400 mb-1" data-i18n="checkout.tabB_txLabel">Transaction Hash (TxHash):</label>
+            <input 
+              type="text" 
+              id="polygonTxHashInput" 
+              placeholder="0x..." 
+              class="w-full bg-[#11151C] border border-[#222834] rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-code focus:outline-none focus:border-amber-400"
+            >
+            
+            <div id="cryptoTxStatus" class="hidden text-[10px] font-mono-code mt-1.5"></div>
+
+            <button 
+              type="button" 
+              id="btnVerifyCrypto"
+              onclick="window.EPX_CHECKOUT.verifyPolygonPayment()"
+              class="w-full mt-2 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 gold-gradient-bg hover:opacity-90 shadow-sm"
+              data-i18n="checkout.tabB_verifyBtn"
+            >
+              Verify On-Chain & Generate License
+            </button>
+          </div>
+        </div>
+
+
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

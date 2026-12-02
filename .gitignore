@@ -1,0 +1,12 @@
+scripts/.venv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets & heavy media assets
+.env
+*.mp4
+*.zip
+Curso de Resina Epoxica/

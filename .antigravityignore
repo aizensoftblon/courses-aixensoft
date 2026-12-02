@@ -1,0 +1,74 @@
+# 1. Dependencias y Lockfiles (Enormes y sin valor para el agente)
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+Cargo.lock
+.venv/
+scripts/.venv/
+venv/
+__pycache__/
+
+# 2. Compilados, Cachés y Salidas
+dist/
+build/
+target/
+out/
+.next/
+.vite/
+.turbo/
+.cache/
+*.tsbuildinfo
+
+# 3. Control de Versiones y Entorno Local
+.git/
+.svn/
+.vscode/
+.idea/
+.cursor/
+.env
+.env.*
+*.local
+
+# 4. Registros, Empaquetados y Ejecutables (Windows / Rust / Instaladores)
+*.log
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.exe
+*.msi
+*.dll
+*.pdb
+*.iso
+
+# 5. Multimedia Pesada y Bases de Datos Locales
+*.mp4
+*.mov
+*.avi
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+*.sqlite
+*.db
+
+# 6. Carpetas de Contenido Pesado del Curso y Formatos Extra
+assets/
+media/
+videos/
+pdfs/
+*.mkv
+*.webm
+*.flv
+*.gif
+*.bmp
+*.tiff
+*.psd
+*.ai
+*.docx
+*.xlsx
+*.pptx

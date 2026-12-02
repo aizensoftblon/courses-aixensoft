@@ -103,7 +103,6 @@ window.EPX_I18N = {
         t4_name: "Elite Commercial Contractor Suite",
         t4_desc: "Full commercial re-sale authorization and enterprise quoting tools for established companies.",
         t4_f1: "Complete Mega Pack (All HD Videos + EN/FR/ES Subtitles + 3D Floors HD Bank)",
-        t4_f2: "Commercial Workshop & Studio Usage License",
         t4_f3: "Master-grade finishing standards & high-end textures",
         t4_f4: "Reference guides in imperial and metric units (sq ft, oz, gal)",
         t4_f5: "Commercial catalog of high-margin designs & projects"
@@ -280,7 +279,6 @@ window.EPX_I18N = {
         t4_name: "Suite Elite para Contratistas Comerciales",
         t4_desc: "Autorización comercial de reventa de servicios y herramientas empresariales de licitación.",
         t4_f1: "Mega Pack Completo (Todos los Videos HD + Subtítulos EN/FR/ES + Banco Pisos 3D HD)",
-        t4_f2: "Licencia Comercial de Uso en Talleres y Estudios",
         t4_f3: "Estándares de acabado profesional y texturas de alto nivel",
         t4_f4: "Guías de referencia en unidades imperiales y métricas (sq ft, oz, gal)",
         t4_f5: "Catálogo comercial de diseños y proyectos de alto margen"
@@ -457,7 +455,6 @@ window.EPX_I18N = {
         t4_name: "Suite Élite pour Entrepreneurs Commerciaux",
         t4_desc: "Autorisation commerciale de revente et outils de soumission d'entreprise pour professionnels établis.",
         t4_f1: "Méga Pack Complet (Toutes les Vidéos HD + Sous-titres EN/FR/ES + Banque Sols 3D HD)",
-        t4_f2: "Licence Commerciale d'Utilisation en Ateliers et Studios",
         t4_f3: "Normes de finition professionnelle et textures haut de gamme",
         t4_f4: "Guides de référence en unités impériales et métriques (pi², oz, gal)",
         t4_f5: "Catalogue commercial de designs et projets à forte rentabilité"

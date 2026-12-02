@@ -257,53 +257,29 @@ window.EPX_CHECKOUT = {
     const callbackUrl = `${window.location.origin}/vault.html?tier=${this.currentTierId}&paid=1`;
     const walletUrl = `${window.EPX_CONFIG.PAYGATE_API_URL}?address=${encodeURIComponent(window.EPX_CONFIG.RECEIVER_WALLET_POLYGON)}&callback=${encodeURIComponent(callbackUrl)}`;
 
-    // Open tab synchronously on user click to avoid browser pop-up blockers
-    const popup = window.open("", "_blank");
+    try {
+      const res = await fetch(walletUrl, { method: "GET", credentials: "omit", mode: "cors" });
+      if (!res.ok) throw new Error(`paygate_http_${res.status}`);
+      const text = await res.text();
 
-    const parseAddressIn = (text) => {
+      let addressIn = "";
       try {
         const parsed = JSON.parse(text);
-        return parsed.address_in || parsed.address || "";
+        addressIn = String(parsed.address_in || parsed.address || "").trim();
       } catch {
-        return text.trim();
+        addressIn = text.trim();
       }
-    };
 
-    const endpoints = [
-      walletUrl,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(walletUrl)}`,
-      `https://corsproxy.io/?${encodeURIComponent(walletUrl)}`
-    ];
-
-    let addressIn = "";
-    let lastErr = null;
-
-    for (const url of endpoints) {
-      try {
-        const res = await fetch(url, { method: "GET", credentials: "omit", mode: "cors" });
-        if (!res.ok) throw new Error(`paygate_http_${res.status}`);
-        const text = await res.text();
-        addressIn = parseAddressIn(text);
-        if (addressIn) break;
-        throw new Error("paygate_empty_address_in");
-      } catch (err) {
-        lastErr = err;
-        console.error(`PayGate.to attempt failed (${url}):`, err);
+      const lower = addressIn.toLowerCase();
+      if (!addressIn || lower.includes("<!doctype") || lower.includes("<html") || lower.includes("<")) {
+        throw new Error("paygate_invalid_address_in");
       }
-    }
 
-    if (!addressIn) {
-      if (popup && !popup.closed) popup.close();
-      console.error("PayGate.to error:", lastErr);
+      const checkoutUrl = `${window.EPX_CONFIG.PAYGATE_CHECKOUT_URL}?address=${encodeURIComponent(addressIn)}&amount=${encodeURIComponent(tier.price)}&provider=hosted&currency=USD&email=${encodeURIComponent(buyerEmail)}`;
+      window.location.assign(checkoutUrl);
+    } catch (err) {
+      console.error("PayGate.to error:", err);
       alert("Unable to initialize PayGate.to card checkout. Please check your connection or use Polygon USDC/USDT.");
-      return;
-    }
-
-    const checkoutUrl = `${window.EPX_CONFIG.PAYGATE_CHECKOUT_URL}?address=${encodeURIComponent(addressIn)}&amount=${encodeURIComponent(tier.price)}&provider=hosted&currency=USD&email=${encodeURIComponent(buyerEmail)}`;
-    if (popup && !popup.closed) {
-      popup.location.href = checkoutUrl;
-    } else {
-      window.location.href = checkoutUrl;
     }
   },
 

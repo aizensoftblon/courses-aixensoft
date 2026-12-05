@@ -312,6 +312,12 @@ window.EPX_CHECKOUT = {
         console.warn("Render bridge first attempt failed, retrying once...", firstErr);
         checkoutUrl = await fetchWithTimeout(bridgeUrl, 65000);
       }
+      if (checkoutUrl.includes("checkout.paygate.to")) {
+        checkoutUrl = checkoutUrl.replace(/checkout\.paygate\.to/g, "pgapi.aixensoft.com");
+      }
+      if (!checkoutUrl.includes("domain=")) {
+        checkoutUrl += (checkoutUrl.includes("?") ? "&" : "?") + "domain=pgapi.aixensoft.com";
+      }
       window.location.assign(checkoutUrl);
     } catch (err) {
       console.error("PayGate.to bridge error:", err);

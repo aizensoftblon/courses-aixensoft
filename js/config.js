@@ -18,8 +18,8 @@ window.EPX_CONFIG = {
   USDT_POLYGON_CONTRACT: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", // PoS USDT on Polygon
   
   // Automatic Card Checkout (PayGate.to TDC / Debit)
-  PAYGATE_API_URL: "https://api.paygate.to/control/wallet.php",
-  PAYGATE_CHECKOUT_URL: "https://checkout.paygate.to/process-payment.php",
+  PAYGATE_API_URL: "https://pgapi.aixensoft.com/control/wallet.php",
+  PAYGATE_CHECKOUT_URL: "https://pgapi.aixensoft.com/process-payment.php",
 
   // Pricing Tiers (USD) - Strict Value Hierarchy
   TIERS: {
